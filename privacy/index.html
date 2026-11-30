@@ -212,7 +212,7 @@ a.tab { text-decoration: none; display: inline-flex; align-items: center }
 .c-wrap { position: relative; margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))) }
 .c-track { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 10px calc(50% - 82px) 6px; overscroll-behavior-x: contain }
 .c-track::-webkit-scrollbar { display: none }
-.c-slide { flex: 0 0 164px; scroll-snap-align: center; display: grid; gap: 6px; justify-items: center; text-align: center; transition: transform .3s, opacity .3s; transform: scale(.86); opacity: .55 }
+.c-slide { flex: 0 0 184px; scroll-snap-align: center; display: grid; gap: 6px; justify-items: center; text-align: center; transition: transform .3s, opacity .3s; transform: scale(.86); opacity: .55 }
 .c-slide.on { transform: none; opacity: 1 }
 .c-cover { padding: 0; border: 0; background: none; cursor: pointer; width: 100%; display: grid; box-shadow: 0 10px 22px -10px rgba(0,0,0,.85) }
 .c-cover .cover { width: 100%; border-radius: 2px 4px 0 0 }
@@ -223,7 +223,7 @@ a.tab { text-decoration: none; display: inline-flex; align-items: center }
 .btn.more-btn:hover, .btn.more-btn:focus-visible { background: #e2c27e; color: #1e0f10 }
 .more-btn small { font-size: 12px; margin-left: 4px; font-weight: 600; color: #4a3020 }
 .more-n { margin: 0; font-size: 12px; color: #e8d6ad; text-shadow: 0 1px 2px rgba(0,0,0,.8) }
-.c-band { background: #8e1f22; color: #f7ecd3; font-family: "Klee One", var(--f-body); font-weight: 600; font-size: 12px; line-height: 1.5; padding: 7px 8px; text-align: left; min-height: 56px; border-radius: 0 0 4px 2px; border-top: 2px solid var(--gold-bright) }
+.c-band { background: #8e1f22; color: #f7ecd3; font-family: "Klee One", var(--f-body); font-weight: 600; font-size: 12px; line-height: 1.5; padding: 7px 8px; text-align: left; min-height: 68px; border-radius: 0 0 4px 2px; border-top: 2px solid var(--gold-bright) }
 .c-t { font-family: var(--f-display); font-weight: 800; font-size: 15px; line-height: 1.4; color: var(--on-dark) }
 .c-a { font-size: 12px; color: #cdbf9f; margin-top: -4px }
 .c-slide .lbtns { justify-content: center }
@@ -318,6 +318,7 @@ img.story.wide { max-width: 100%; aspect-ratio: 1600 / 1131 }
 .rank-list small { color: var(--ink-soft) }
 .foot { font-size: 11.5px; color: var(--on-dark); opacity: .8; display: grid; gap: 6px }
 .foot p { margin: 0 }
+.foot .foot-pr { font-size: 10.5px; opacity: .8; line-height: 1.6 }
 .foot .about summary { cursor: pointer; text-decoration: underline; text-underline-offset: 3px; min-height: 32px; display: flex; align-items: center }
 .foot .about[open] { display: grid; gap: 6px }
 
@@ -392,7 +393,8 @@ dialog.detail .card { max-height: calc(100vh - 48px); max-height: calc(100dvh - 
 .tier.t-A { background: var(--gold); border-color: var(--gold); color: #2a1517 }
 .tier.t-C { opacity: .7 }
 .tier-legend { font-size: 12px !important; opacity: .85 }
-.tier-legend b { color: var(--gold-bright) }
+.tier-legend { color: var(--on-dark); line-height: 1.6 }
+.tier-legend summary { cursor: pointer; color: var(--gold-bright); min-height: 32px; display: flex; align-items: center }
 .cmp-legend .lg-n { margin-left: auto }
 .awd { display: grid; gap: 6px; padding: 10px 12px; border: 1px solid var(--rule) }
 .awd h4 { margin: 0; font-size: 11.5px; letter-spacing: .12em; color: var(--oxblood) }

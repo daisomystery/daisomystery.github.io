@@ -212,7 +212,7 @@ a.tab { text-decoration: none; display: inline-flex; align-items: center }
 .c-wrap { position: relative; margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))) }
 .c-track { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 10px calc(50% - 82px) 6px; overscroll-behavior-x: contain }
 .c-track::-webkit-scrollbar { display: none }
-.c-slide { flex: 0 0 164px; scroll-snap-align: center; display: grid; gap: 6px; justify-items: center; text-align: center; transition: transform .3s, opacity .3s; transform: scale(.86); opacity: .55 }
+.c-slide { flex: 0 0 184px; scroll-snap-align: center; display: grid; gap: 6px; justify-items: center; text-align: center; transition: transform .3s, opacity .3s; transform: scale(.86); opacity: .55 }
 .c-slide.on { transform: none; opacity: 1 }
 .c-cover { padding: 0; border: 0; background: none; cursor: pointer; width: 100%; display: grid; box-shadow: 0 10px 22px -10px rgba(0,0,0,.85) }
 .c-cover .cover { width: 100%; border-radius: 2px 4px 0 0 }
@@ -223,7 +223,7 @@ a.tab { text-decoration: none; display: inline-flex; align-items: center }
 .btn.more-btn:hover, .btn.more-btn:focus-visible { background: #e2c27e; color: #1e0f10 }
 .more-btn small { font-size: 12px; margin-left: 4px; font-weight: 600; color: #4a3020 }
 .more-n { margin: 0; font-size: 12px; color: #e8d6ad; text-shadow: 0 1px 2px rgba(0,0,0,.8) }
-.c-band { background: #8e1f22; color: #f7ecd3; font-family: "Klee One", var(--f-body); font-weight: 600; font-size: 12px; line-height: 1.5; padding: 7px 8px; text-align: left; min-height: 56px; border-radius: 0 0 4px 2px; border-top: 2px solid var(--gold-bright) }
+.c-band { background: #8e1f22; color: #f7ecd3; font-family: "Klee One", var(--f-body); font-weight: 600; font-size: 12px; line-height: 1.5; padding: 7px 8px; text-align: left; min-height: 68px; border-radius: 0 0 4px 2px; border-top: 2px solid var(--gold-bright) }
 .c-t { font-family: var(--f-display); font-weight: 800; font-size: 15px; line-height: 1.4; color: var(--on-dark) }
 .c-a { font-size: 12px; color: #cdbf9f; margin-top: -4px }
 .c-slide .lbtns { justify-content: center }
@@ -318,6 +318,7 @@ img.story.wide { max-width: 100%; aspect-ratio: 1600 / 1131 }
 .rank-list small { color: var(--ink-soft) }
 .foot { font-size: 11.5px; color: var(--on-dark); opacity: .8; display: grid; gap: 6px }
 .foot p { margin: 0 }
+.foot .foot-pr { font-size: 10.5px; opacity: .8; line-height: 1.6 }
 .foot .about summary { cursor: pointer; text-decoration: underline; text-underline-offset: 3px; min-height: 32px; display: flex; align-items: center }
 .foot .about[open] { display: grid; gap: 6px }
 
@@ -392,7 +393,8 @@ dialog.detail .card { max-height: calc(100vh - 48px); max-height: calc(100dvh - 
 .tier.t-A { background: var(--gold); border-color: var(--gold); color: #2a1517 }
 .tier.t-C { opacity: .7 }
 .tier-legend { font-size: 12px !important; opacity: .85 }
-.tier-legend b { color: var(--gold-bright) }
+.tier-legend { color: var(--on-dark); line-height: 1.6 }
+.tier-legend summary { cursor: pointer; color: var(--gold-bright); min-height: 32px; display: flex; align-items: center }
 .cmp-legend .lg-n { margin-left: auto }
 .awd { display: grid; gap: 6px; padding: 10px 12px; border: 1px solid var(--rule) }
 .awd h4 { margin: 0; font-size: 11.5px; letter-spacing: .12em; color: var(--oxblood) }
@@ -462,6 +464,9 @@ dialog.detail .card { max-height: calc(100vh - 48px); max-height: calc(100dvh - 
 <style>
 .rk-head h2 { margin: 0 }
 .rk-chips { display: flex; flex-wrap: wrap; gap: 6px }
+.rk-chips[role="group"] { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; -webkit-overflow-scrolling: touch }
+.rk-chips[role="group"]::-webkit-scrollbar { display: none }
+.rk-chips[role="group"] .rk-chip { flex: 0 0 auto }
 .rk-chip { font: inherit; font-size: 13px; padding: 6px 10px; border: 1px solid var(--rule); border-radius: 999px; background: var(--parch); color: var(--ink); cursor: pointer }
 .rk-chip[aria-pressed="true"] { background: var(--oxblood); border-color: var(--oxblood); color: #fff }
 .rk-year { display: flex; align-items: center; gap: 8px; flex-wrap: wrap }
@@ -469,11 +474,11 @@ dialog.detail .card { max-height: calc(100vh - 48px); max-height: calc(100dvh - 
 .rk-year button { font: inherit; padding: 6px 10px; border: 1px solid var(--rule); background: var(--parch); color: var(--ink); border-radius: 2px; cursor: pointer }
 .rk-year button:disabled { opacity: .35; cursor: default }
 .rk-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px }
-.rk-item { display: grid; grid-template-columns: 2.2em 64px 1fr; gap: 10px; align-items: start; padding: 10px 0; border-top: 1px solid var(--rule) }
+.rk-item { display: grid; grid-template-columns: 1.8em 88px 1fr; gap: 10px; align-items: start; padding: 10px 0; border-top: 1px solid var(--rule) }
 .rk-item:first-child { border-top: 0 }
 .rk-no { font-size: 20px; font-weight: 700; color: var(--oxblood); text-align: center; line-height: 1.2 }
 .rk-no small { display: block; font-size: 10px; font-weight: 400; color: var(--ink-soft) }
-.rk-cover { width: 64px; aspect-ratio: 105 / 148; max-width: 100%; border-radius: 2px; overflow: hidden; position: relative; background: #3a2a22; color: #f1e6cc; font-size: 10px; line-height: 1.3; padding: 6px 5px; box-sizing: border-box; writing-mode: vertical-rl; display: flex; align-items: center; justify-content: center; text-align: center }
+.rk-cover { width: 88px; aspect-ratio: 105 / 148; max-width: 100%; border-radius: 2px; overflow: hidden; position: relative; background: #3a2a22; color: #f1e6cc; font-size: 10px; line-height: 1.3; padding: 6px 5px; box-sizing: border-box; writing-mode: vertical-rl; display: flex; align-items: center; justify-content: center; text-align: center }
 .rk-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
 .rk-body { min-width: 0; display: grid; gap: 4px }
 .rk-title { font-weight: 700; font-size: 15px; line-height: 1.45 }
@@ -481,7 +486,8 @@ dialog.detail .card { max-height: calc(100vh - 48px); max-height: calc(100dvh - 
 .rk-orig { font-size: 12px; color: var(--ink-soft); margin-top: 1px }
 .rk-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center }
 .rk-read { font-size: 11px; padding: 2px 7px; border-radius: 999px; background: var(--oxblood); color: #fff }
-.rk-also { font-size: 11px; color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: 4px; align-items: center }
+.rk-also { font-size: 12px; color: var(--ink-soft); line-height: 1.7 }
+.rk-also .rk-jump, .rk-also .rk-jump.aw { border: 0; padding: 0; background: none; font-size: 12px; color: var(--ink-soft) }
 .rk-jump { font: inherit; font-size: 11px; padding: 2px 7px; border: 1px solid var(--rule); border-radius: 999px; background: var(--parch); color: var(--ink); cursor: pointer; text-decoration: underline; text-underline-offset: 2px }
 .rk-cell.rk-jump { display: block; text-align: left; border: 0; border-radius: 0; padding: 0; background: none; font-size: 13px; text-decoration: none; margin-bottom: 4px }
 .rk-cell.rk-jump:hover { text-decoration: underline }
@@ -522,7 +528,7 @@ dialog.detail .card { max-height: calc(100vh - 48px); max-height: calc(100dvh - 
 .rk-table .ur { color: #2f6b3a; font-weight: 700 }
 .rk-au { font: inherit; font-size: 13px; color: var(--ink-soft); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; text-align: left }
 .rk-au:hover { color: var(--oxblood) }
-.rk-item2 { grid-template-columns: 64px 1fr }
+.rk-item2 { grid-template-columns: 88px 1fr }
 .rk-ov [data-fmt] { font-size: 13px; padding-inline: 4px }
 .se-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px }
 .se-card { width: 100%; text-align: left; display: grid; gap: 4px; padding: 12px 14px; border: 1px solid var(--rule); border-radius: 3px; background: var(--parch); color: var(--ink); font: inherit; cursor: pointer }
@@ -586,14 +592,14 @@ function alsoIn(e) {
   const aord = AW.awards.map(x => x.k);
   const aw = A.filter(x => x.key === e.key && !(e.aw === x.aw && e.no === x.no)).sort((p, q) => aord.indexOf(p.aw) - aord.indexOf(q.aw))
     .map(x => `<button class="rk-jump aw" data-aw="${x.aw}" data-no="${x.no}" data-k="${esc(x.key)}" aria-label="${esc(AMAP[x.aw].name)} ${noLabel(x)}の${esc(x.kind)}を見る">${esc(AMAP[x.aw].short)}${WIN(x.kind) ? (x.kind === "大賞" ? "" : "受賞") : esc(x.kind)}</button>`);
-  return ra.concat(aw).join("");
+  return ra.concat(aw).join('<span aria-hidden="true">・</span>');
 }
 function tally() {
   const cnt = r => { const top = E.filter(e => e.r === r && e.rk === 1); const ks = new Set(top.map(e => e.key));
     return { all: ks.size, me: [...ks].filter(k => MY.has(k)).length, dai: new Set(top.filter(e => e.bid).map(e => e.key)).size } };
   const c = cnt(ST.r);
   return `<p class="rk-tally">${esc(RMAP[ST.r].name)}の歴代1位 ${c.all}作のうち、あなたは <b>${c.me}</b> 作読破（だいそうは${c.dai}作）</p>
-    <div class="rk-story-btns"><button class="rk-story" data-set="year">この年の${RK.entries.filter(x => x[0] === ST.r && x[1] === ST.y).length}冊で読破画像を作る</button><button class="rk-story" data-set="top">歴代1位で読破画像を作る</button></div>`;
+    <div class="rk-story-btns"><button class="rk-story" data-set="year">この年の${RK.entries.filter(x => x[0] === ST.r && x[1] === ST.y).length}冊で読破画像</button><button class="rk-story" data-set="top">歴代1位で読破画像</button></div>`;
 }
 
 function controls() {
@@ -617,9 +623,8 @@ function renderYear() {
     return `<li class="rk-item"><div class="rk-no">${e.rk}<small>位</small></div>${cover(e)}<div class="rk-body">
       <div class="rk-title">${esc(e.t)}</div><div class="rk-author">${auBtn(e.a)}</div>
       <div class="rk-badges">${b ? `<span class="rk-read">だいそう読了${b.tr ? "・" + esc(b.tr) + "ランク" : ""}</span>` : ""}${also ? `<span class="rk-also">ほかに：${also}</span>` : ""}</div>
-      ${b && b.c ? `<p class="rk-comment">${esc(b.c)}</p>` : ""}
       <div class="rk-actions"><button class="my ${mine ? "on" : ""}" data-k="${esc(e.key)}" aria-pressed="${mine}">${mine ? "✓ 読んだ" : "読んだ"}</button>
-        ${b ? `<a href="../#book=${e.bid}">本棚で見る</a>` : ""}<a href="${esc(amazonUrl(e))}" target="_blank" rel="noopener sponsored">Amazonで見る</a></div>${serBtns(e) ? `<div class="rk-chips">${serBtns(e)}</div>` : ""}</div></li>` }).join("")}</ol>`;
+        ${b ? `<a href="../#book=${e.bid}">本棚で見る</a>` : `<a href="${esc(amazonUrl(e))}" target="_blank" rel="noopener sponsored">Amazonで見る</a>`}</div>${serBtns(e) ? `<div class="rk-chips">${serBtns(e)}</div>` : ""}</div></li>` }).join("")}</ol>`;
 }
 function renderTop() {
   const years = [...new Set(E.filter(e => e.rk === 1).map(e => annYear(e.r, e.y)))].sort((a, b) => b - a);
@@ -642,9 +647,8 @@ function awItem(e, small) {
   return `<li class="rk-item ${small ? "aw-cand" : ""}" data-no="${e.no}"><div class="rk-no aw-kind ${WIN(e.kind) ? "win" : ""}">${esc(e.kind === "受賞" ? "受賞" : e.kind)}</div>${cover(e)}<div class="rk-body">
     <div class="rk-title">${esc(e.t)}</div>${e.ot ? `<div class="rk-orig">応募時の題：${esc(e.ot)}</div>` : ""}<div class="rk-author">${auBtn(e.a)}</div>
     <div class="rk-badges">${b ? `<span class="rk-read">だいそう読了${b.tr ? "・" + esc(b.tr) + "ランク" : ""}</span>` : ""}${also ? `<span class="rk-also">ほかに：${also}</span>` : ""}</div>
-    ${b && b.c && !small ? `<p class="rk-comment">${esc(b.c)}</p>` : ""}
     <div class="rk-actions"><button class="my ${mine ? "on" : ""}" data-k="${esc(e.key)}" aria-pressed="${mine}">${mine ? "✓ 読んだ" : "読んだ"}</button>
-      ${b ? `<a href="../#book=${e.bid}">本棚で見る</a>` : ""}<a href="${esc(amazonUrl(e))}" target="_blank" rel="noopener sponsored">Amazonで見る</a></div>${serBtns(e) ? `<div class="rk-chips">${serBtns(e)}</div>` : ""}</div></li>`;
+      ${b ? `<a href="../#book=${e.bid}">本棚で見る</a>` : `<a href="${esc(amazonUrl(e))}" target="_blank" rel="noopener sponsored">Amazonで見る</a>`}</div>${serBtns(e) ? `<div class="rk-chips">${serBtns(e)}</div>` : ""}</div></li>`;
 }
 function renderAward() {
   const L = A.filter(e => e.aw === ST.aw), nos = [...new Set(L.map(e => e.no))].sort((a, b) => b - a);
@@ -674,9 +678,8 @@ function workItem(e, label) {
   return `<li class="rk-item rk-item2">${cover(e)}<div class="rk-body"><div class="rk-lab">${label}</div>
     <div class="rk-title">${esc(e.t)}</div>${e.ot ? `<div class="rk-orig">応募時の題：${esc(e.ot)}</div>` : ""}<div class="rk-author">${auBtn(e.a)}</div>
     <div class="rk-badges">${b ? `<span class="rk-read">だいそう読了${b.tr ? "・" + esc(b.tr) + "ランク" : ""}</span>` : ""}${also ? `<span class="rk-also">ほかに：${also}</span>` : ""}</div>
-    ${b && b.c ? `<p class="rk-comment">${esc(b.c)}</p>` : ""}
     <div class="rk-actions"><button class="my ${mine ? "on" : ""}" data-k="${esc(e.key)}" aria-pressed="${mine}">${mine ? "✓ 読んだ" : "読んだ"}</button>
-      ${b ? `<a href="../#book=${e.bid}">本棚で見る</a>` : ""}<a href="${esc(amazonUrl(e))}" target="_blank" rel="noopener sponsored">Amazonで見る</a></div>${serBtns(e) ? `<div class="rk-chips">${serBtns(e)}</div>` : ""}</div></li>`;
+      ${b ? `<a href="../#book=${e.bid}">本棚で見る</a>` : `<a href="${esc(amazonUrl(e))}" target="_blank" rel="noopener sponsored">Amazonで見る</a>`}</div>${serBtns(e) ? `<div class="rk-chips">${serBtns(e)}</div>` : ""}</div></li>`;
 }
 const appRank = e => e.aw ? (WIN(e.kind) ? 0 : e.kind === "候補" ? 3 : 1.5) : e.rk === 1 ? 1 : 2 + e.rk / 100;   // 代表にする順（受賞＞1位＞ほかの順位＞候補）
 function authorWorks() {   // その作家の、ランキング・受賞歴のある作品（1作1件。いちばん良い結果を代表にし、ほかは「ほかに：」に出す）
@@ -837,7 +840,7 @@ async function openReadStory(kind) {
   const base = storySet(kind); let era = "all", who0 = "me", fmt = "story";
   const eras = base.list.length > 40 ? ERAS.filter(x => x[0] === "all" || base.list.some(e => e.y >= x[2] && e.y <= x[3])) : [];
   const ov = document.createElement("div"); ov.className = "rk-ov";
-  ov.innerHTML = `<div class="rk-ov-card card"><button class="x rk-ov-x" aria-label="閉じる">×</button><div class="card-head"><span class="latin">For Your Stories</span></div>
+  ov.innerHTML = `<div class="rk-ov-card card"><button class="x rk-ov-x" aria-label="閉じる">×</button><div class="card-head"><span>ストーリー用の画像</span></div>
     <div class="card-body" style="display:grid;gap:12px">${OWNER ? `<div class="rk-mode" role="tablist"><button class="rk-mode-b" data-who="me" aria-selected="true">わたしの読了</button><button class="rk-mode-b" data-who="dai" aria-selected="false">だいそうの読了</button></div>` : ""}
     <div class="rk-mode" role="tablist" aria-label="画像の形"><button class="rk-mode-b" data-fmt="story" aria-selected="true">縦長（ストーリーズ）</button><button class="rk-mode-b" data-fmt="wide" aria-selected="false">横長（スレッズ・X）</button></div>
     ${eras.length > 2 ? `<div class="rk-mode" role="tablist" aria-label="時代">${eras.map(x => `<button class="rk-mode-b" data-era="${x[0]}" aria-selected="${x[0] === "all"}">${x[1]}</button>`).join("")}</div>` : ""}
@@ -871,11 +874,11 @@ async function openReadStory(kind) {
 }
 function render() {
   saveST();
-  app.innerHTML = `<section class="card screen"><div class="card-head"><span class="latin">Mystery Rankings</span><span class="num">${{ award: "主な受賞作", birth: "生まれ年", author: "作家", series: "シリーズ" }[ST.mode] || "国内4大ランキング"}</span></div>
+  app.innerHTML = `<section class="card screen"><div class="card-head"><span></span><span class="num">${{ award: "主な受賞作", birth: "生まれ年", author: "作家", series: "シリーズ" }[ST.mode] || "国内4大ランキング"}</span></div>
     <div class="card-body rk-head" style="display:grid;gap:14px">
       <h2>歴代ミステリーランキング・受賞作</h2>
       <div class="rk-mode" role="tablist" aria-label="表示"><button role="tab" class="rk-mode-b" data-mode="rank" aria-selected="${ST.mode === "rank" || ST.mode === "birth"}">ランキング</button><button role="tab" class="rk-mode-b" data-mode="award" aria-selected="${ST.mode === "award"}">受賞作</button></div>
-      <p class="hint">${{ award: "国内の主なミステリー賞6つの、歴代の受賞作です（日本推理作家協会賞・本格ミステリ大賞は候補作も）。", birth: "生まれた年を選ぶと、その年に発表されたランキングの1位と、賞の受賞作がわかります。", author: "作家ごとに、ランキング・賞に入った作品をまとめました。", series: "シリーズものを刊行順に並べ、全巻の読破状況がわかるようにしました。" }[ST.mode] || "国内の主なミステリーランキング4つの、歴代1位〜10位です。"}作家名を押すと、その作家の作品がまとめて見られます。だいそうが読んだ本には一言を付けています。読んだ本に印を付けると、あなたの読破数がわかります（印はこの端末だけに保存されます）。</p>
+      <p class="hint">${{ award: "国内の主なミステリー賞6つの、歴代の受賞作です（日本推理作家協会賞・本格ミステリ大賞は候補作も）。", birth: "生まれた年を選ぶと、その年に発表されたランキングの1位と、賞の受賞作がわかります。", author: "作家ごとに、ランキング・賞に入った作品をまとめました。", series: "シリーズものを刊行順に並べ、全巻の読破状況がわかるようにしました。" }[ST.mode] || "国内の主なミステリーランキング4つの、歴代1位〜10位です。"}読んだ本に印を付けると、あなたの読破数がわかります。</p>
       ${ST.mode === "award" ? awControls() + renderAward() : ST.mode === "birth" ? controls() + renderBirth() : ST.mode === "author" ? renderAuthor() : ST.mode === "series" ? renderSeries() : controls() + (ST.view === "top" ? renderTop() : renderYear())}
       <p class="rk-note">順位・受賞は各ランキング・各賞の発表をもとに当サイトがまとめたものです。各ランキング・賞の名称は、それぞれの主催者の商標です。誤りにお気づきの場合は、<a class="ig-link" href="https://www.instagram.com/daiso_mysterylover/" target="_blank" rel="noopener" data-ig="text-ranking">Instagram（@daiso_mysterylover）</a>のDMでお知らせください。</p>
     </div></section>`;

@@ -213,7 +213,7 @@ a.tab { text-decoration: none; display: inline-flex; align-items: center }
 .c-wrap { position: relative; margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))) }
 .c-track { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 10px calc(50% - 82px) 6px; overscroll-behavior-x: contain }
 .c-track::-webkit-scrollbar { display: none }
-.c-slide { flex: 0 0 164px; scroll-snap-align: center; display: grid; gap: 6px; justify-items: center; text-align: center; transition: transform .3s, opacity .3s; transform: scale(.86); opacity: .55 }
+.c-slide { flex: 0 0 184px; scroll-snap-align: center; display: grid; gap: 6px; justify-items: center; text-align: center; transition: transform .3s, opacity .3s; transform: scale(.86); opacity: .55 }
 .c-slide.on { transform: none; opacity: 1 }
 .c-cover { padding: 0; border: 0; background: none; cursor: pointer; width: 100%; display: grid; box-shadow: 0 10px 22px -10px rgba(0,0,0,.85) }
 .c-cover .cover { width: 100%; border-radius: 2px 4px 0 0 }
@@ -319,6 +319,7 @@ img.story.wide { max-width: 100%; aspect-ratio: 1600 / 1131 }
 .rank-list small { color: var(--ink-soft) }
 .foot { font-size: 11.5px; color: var(--on-dark); opacity: .8; display: grid; gap: 6px }
 .foot p { margin: 0 }
+.foot .foot-pr { font-size: 10.5px; opacity: .8; line-height: 1.6 }
 .foot .about summary { cursor: pointer; text-decoration: underline; text-underline-offset: 3px; min-height: 32px; display: flex; align-items: center }
 .foot .about[open] { display: grid; gap: 6px }
 
@@ -393,7 +394,8 @@ dialog.detail .card { max-height: calc(100vh - 48px); max-height: calc(100dvh - 
 .tier.t-A { background: var(--gold); border-color: var(--gold); color: #2a1517 }
 .tier.t-C { opacity: .7 }
 .tier-legend { font-size: 12px !important; opacity: .85 }
-.tier-legend b { color: var(--gold-bright) }
+.tier-legend { color: var(--on-dark); line-height: 1.6 }
+.tier-legend summary { cursor: pointer; color: var(--gold-bright); min-height: 32px; display: flex; align-items: center }
 .cmp-legend .lg-n { margin-left: auto }
 .awd { display: grid; gap: 6px; padding: 10px 12px; border: 1px solid var(--rule) }
 .awd h4 { margin: 0; font-size: 11.5px; letter-spacing: .12em; color: var(--oxblood) }
@@ -1050,10 +1052,10 @@ const IG_ICON = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="tr
 function footer() {
   return `<footer class="foot">
     <p class="ig-foot"><a class="ig-btn" href="${IG_URL}" target="_blank" rel="noopener" data-ig="footer">${IG_ICON}<span>Instagramでミステリーを紹介しています</span></a></p>
-    <p>当サイトはAmazonのアソシエイトとして、適格販売により収入を得ています。また、楽天アフィリエイトに参加しています。購入ボタンには広告（PR）リンクを含みます。<a href="privacy/">プライバシーと広告について</a></p>
-    <p>おすすめは ${esc(CONFIG.ACCOUNT)} の読了本から選んでいます。あらすじにネタバレは含みません。</p>
+    <p class="foot-pr">当サイトはAmazonのアソシエイトとして、適格販売により収入を得ています。また、楽天アフィリエイトに参加しています。購入ボタンには広告（PR）リンクを含みます。あらすじにネタバレは含みません。<a href="privacy/">プライバシーと広告について</a></p>
     <details class="about"><summary>このサイトについて</summary>
       <p>謎本診断は、ミステリー紹介アカウント ${esc(CONFIG.ACCOUNT)} が運営しています。</p>
+      <p>インスタで発信を続けて3年。これまでの人生で読んできたミステリーを、1冊1冊自分で読んで評価してきました。紹介できる数は多くないかもしれませんが、ちゃんと読んだ本だけだから、自信を持っておすすめできます。投稿では届けきれない、あなたに合う1冊を、ここから直接。（だいそう）</p>
       <p>サイトの改善のため、診断の回答・おすすめした本・ボタンのクリックを、個人を特定できない形で集計しています。氏名やメールアドレスなどの個人情報は受け取りません。</p>
       <p>アクセス状況の把握のため、Googleアナリティクスを使っています。Googleアナリティクスは Cookie を使って、個人を特定しない形でアクセス情報を集めます。詳しくは<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Googleのポリシー</a>をご覧ください。</p>
       <p>診断の履歴と「読みたい／読んだ」の記録は、お使いのブラウザに保存されます。引き継ぎコードを使った場合だけ、そのコードに結びつけた本のリストを集計用のシートに保存します。</p>
@@ -1103,19 +1105,13 @@ document.getElementById("tabShelf").onclick = () => setView("shelf");
 function renderIntro() {
   app.innerHTML = `
   <section class="card screen hero">
-    <div class="card-head"><span class="latin">The Consulting Library</span></div>
     <div class="card-body">
       <svg class="lamp" width="62" height="52" viewBox="0 0 64 54" fill="none" stroke="#c9a35a" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M32 11c-6-5-16-6-26-4v34c10-2 20-1 26 4M32 11c6-5 16-6 26-4v34c-10-2-20-1-26 4M32 11v34"/><path d="M3 10v35c11-2 21-1 29 4 8-5 18-6 29-4V10"/><path d="M11 16c6-1 12 0 16 2M11 22c6-1 12 0 16 2M11 28c6-1 12 0 16 2M37 18c4-2 10-3 16-2M37 24c4-2 10-3 16-2M37 30c4-2 10-3 16-2" stroke-width="1" opacity=".75"/><path d="M45 40v12l3-3 3 3V40" fill="#f2b84b" stroke="#f2b84b"/></svg>
       <h1>謎本診断</h1>
-      <span class="motto">Elementary, my dear reader.</span>
       <span class="rule" aria-hidden="true"></span>
       <div class="letter">
-        <p><span class="seg">インスタで発信を続けて3年。</span><br><span class="seg">これまでの人生で読んできた、</span><span class="seg">約400冊のミステリー。</span><br><span class="seg">その1冊1冊を、</span><span class="seg">自分で読んで</span><span class="seg">評価してきました。</span></p>
-        <p><span class="seg">紹介できる数は、</span><span class="seg">多くないかもしれません。</span><br><span class="seg">でも、</span><span class="seg">ちゃんと読んだ本だけだから、</span><br><span class="seg">自信を持って</span><span class="seg">おすすめできます。</span></p>
-        <p><span class="seg">投稿では</span><span class="seg">届けきれない、</span><br><span class="seg"><b>あなたに合う1冊</b>を、</span><span class="seg">ここから直接。</span></p>
-        <span class="sign">だいそう</span>
+        <p><span class="seg">だいそうが自分で読んで</span><span class="seg">評価したミステリーだけ。</span><br><span class="seg">質問に答えると、</span><span class="seg"><b>あなたに合う3冊</b>を選びます。</span></p>
       </div>
-      <p class="sub">いくつかの質問に答えるだけで、<br>${BOOKS.length}冊の中から<b>3冊</b>を選びます。</p>
       <div class="count"><span>蔵書 <b>${BOOKS.length}</b> 冊</span><span>質問 <b>7</b>〜<b>8</b> 問</span><span>所要 <b>1</b> 分</span></div>
       ${S.recs ? `<button class="btn ghost" id="resume" style="width:100%">前回の結果を見る</button>`
         : S.step > 0 ? `<button class="btn ghost" id="resume" style="width:100%">続きから再開する（${S.step + 1}問目）</button>` : ""}
@@ -1124,7 +1120,7 @@ function renderIntro() {
     </div>
   </section>
   <section class="card screen" id="rankBox" hidden>
-    <div class="card-head"><span>みんなの好きなミステリー</span><span class="latin">Ranking</span></div>
+    <div class="card-head"><span>みんなの好きなミステリー</span></div>
     <div class="card-body"><ol class="rank-list" id="rankList"></ol></div>
   </section>
   ${footer()}`;
@@ -1379,7 +1375,7 @@ function renderResult() {
   const wish = wishOf(), mood = wish.core;
   app.innerHTML = `
   ${mascot("point", "推理が終わりました。<br>あなたにおすすめの3冊です。", "res-m")}
-  <section class="screen result-head"><span class="latin">Our Recommendations</span><h2>いまのあなたにおすすめの3冊</h2>
+  <section class="screen result-head"><h2>いまのあなたにおすすめの3冊</h2>
     <button class="btn seal" id="story" style="letter-spacing:.08em;justify-self:start">ストーリーズ画像をつくる</button></section>
   ${S.relaxed ? `<p class="hint swap-hint relaxed">選んだ条件にすべて当てはまる本が少なかったため、条件に近い本も含めています。</p>` : ""}
   <p class="hint swap-hint">読んだことがある本は「もう読んだ」を押すと、次のおすすめに入れ替わります。</p>
@@ -1394,7 +1390,7 @@ function renderResult() {
       <p class="hint">この結果はトップの「あなたの依頼記録」に残ります。ブラウザ（SafariやChromeなど）で開くと記録が残りやすくなります。</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="again">もう一度診断する</button><button class="btn ghost" id="share">結果をコピー</button><button class="btn ghost" id="toShelf">本棚を眺める</button></div></div></section>
   <section class="card screen" id="rankBox" hidden>
-    <div class="card-head"><span>みんなの好きなミステリー</span><span class="latin">Ranking</span></div>
+    <div class="card-head"><span>みんなの好きなミステリー</span></div>
     <div class="card-body"><ol class="rank-list" id="rankList"></ol></div></section>
   ${footer()}`;
   if (!S.saved) {
@@ -1489,7 +1485,7 @@ document.addEventListener("click", e => {
 function listCard() {
   const w = LISTS.want.size, r = LISTS.read.size, uid = getUid(false);
   return `<section class="card screen" id="listBox">
-    <div class="card-head"><span>あなたの書棚メモ</span><span class="latin">Reading List</span></div>
+    <div class="card-head"><span>あなたの書棚メモ</span></div>
     <div class="card-body"><div class="count" style="justify-content:flex-start"><span>読みたい <b>${w}</b> 冊</span><span>読んだ <b>${r}</b> 冊</span></div>
       <p class="hint">${w || r ? "「読んだ」にした本は、診断のおすすめから外します。" : "おすすめや本棚で「☆読みたい」「＋読んだ」を押すと、ここに記録されます。読んだ本は診断のおすすめから外します。"}</p>
       ${w || r ? `<div style="display:flex;gap:8px;flex-wrap:wrap">${w ? `<button class="btn ghost" id="seeWant">読みたい本を本棚で見る</button>` : ""}${r ? `<button class="btn ghost" id="seeRead">読んだ本を本棚で見る</button>` : ""}</div>` : ""}
@@ -1553,7 +1549,7 @@ function carousel(id, slot) {
   const note = th ? `${mdLabel(SEASON.from)}〜${mdLabel(SEASON.to)}の特集｜${tags}の本から、毎日10冊を選び直しています`
     : "評価の高い本から、毎日10冊を選び直しています";
   return `<section class="carousel screen" id="${id}" aria-roledescription="carousel" aria-label="${esc(title)}">
-    <div class="c-head"><span class="latin">${slot === "top" ? "Seasonal Feature" : "From the Shelves"}</span><h3>${phrases(title)}</h3><p class="c-note">${esc(note)}</p></div>
+    <div class="c-head"><h3>${phrases(title)}</h3><p class="c-note">${esc(note)}</p></div>
     <div class="c-wrap">
       <button class="c-nav prev" aria-label="前の本">‹</button>
       <div class="c-track" tabindex="0">${list.map(({ b, tag }, i) => `<div class="c-slide${i ? "" : " on"}" data-id="${b.id}" aria-roledescription="slide" aria-label="${i + 1} / ${list.length}">
@@ -1598,7 +1594,7 @@ function histCard(limit) {
   const rows = h.slice(0, limit).map(x => `<div class="h-item"><time>${esc(fmt(x.at))}${x.mood ? `　${esc(x.mood)}` : ""}</time>
     <div class="h-books">${x.recs.map(id => { const b = BOOKS.find(y => y.id === id); return b ? `<button data-id="${b.id}">${esc(b.t)}<small> ${esc(b.a)}</small></button>` : "" }).join("")}</div></div>`).join("");
   return `<section class="card screen" id="histBox">
-    <div class="card-head"><span>あなたの依頼記録</span><span class="latin">Case Book</span></div>
+    <div class="card-head"><span>あなたの依頼記録</span></div>
     <div class="card-body"><div class="history">${rows}</div>
       ${h.length > limit ? `<p class="hint">ほか ${h.length - limit} 件（最新${HIST_MAX}件まで保存）</p>` : ""}
       <p class="hint">記録はこの端末のブラウザにだけ残ります。ほかの端末やブラウザとは共有されません。ブラウザ（SafariやChromeなど）で開くと記録が残りやすくなります。</p>
@@ -1847,10 +1843,9 @@ function face(b) {
 function renderShelf() {
   app.innerHTML = `
   <section class="screen shelf-intro">
-    <span class="latin">The Reading Room</span>
     <div class="shelf-h"><h2>だいそうの本棚</h2>${mascot("back", "気になる表紙があれば、<br>手に取ってみてください。", "shelf-m", "left")}</div>
-    <p>${esc(CONFIG.ACCOUNT)} が読んだミステリー ${BOOKS.length} 冊。条件を選ぶほど本が絞り込まれていきます。表紙をタップすると、あらすじと感想、評価が見られます。</p>
-    <p class="tier-legend"><b>だいそうの評価</b>　SS＝人生ベスト級／S＝人に強く薦めたい／A＝おすすめ／B＝面白かった／C＝刺さる人には刺さる（Cの本はおすすめには出しません）</p>
+    <p>表紙をタップすると、あらすじと感想が見られます。</p>
+    <details class="tier-legend"><summary>だいそうの評価（SS〜C）とは</summary>SS＝人生ベスト級／S＝人に強く薦めたい／A＝おすすめ／B＝面白かった／C＝刺さる人には刺さる（Cの本はおすすめには出しません）</details>
   </section>
   ${carousel("carShelf", "shelf")}
   <section class="filters screen" aria-label="本の絞り込み">
@@ -1948,7 +1943,7 @@ function openDetail(id) {
   const note = b.lc || b.c;
   dlg.innerHTML = `<article class="card">
     <button class="x" id="dClose" aria-label="閉じる">×</button>
-    <div class="card-head" style="padding-right:44px"><span class="latin">Catalogue Card</span><span>${esc(b.y ? b.y + "年" : "")}</span></div>
+    <div class="card-head" style="padding-right:44px"><span></span><span>${esc(b.y ? b.y + "年" : "")}</span></div>
     <div class="card-body">
       <div class="d-top">${cover(b)}
         <div style="display:grid;gap:8px;align-content:start;min-width:0">
@@ -2127,7 +2122,7 @@ async function makeStoryWide(recs, wish) {
 async function openStory(recs, wish, fmt = "story") {
   const dlg = document.getElementById("detail");
   dlg.innerHTML = `<article class="card"><button class="x" id="dClose" aria-label="閉じる">×</button>
-    <div class="card-head" style="padding-right:44px"><span class="latin">For Your Stories</span></div>
+    <div class="card-head" style="padding-right:44px"><span>ストーリー用の画像</span></div>
     <div class="card-body">${mascot("run", "画像をつくっています…", "story-m")}</div></article>`;
   dlg.querySelector("#dClose").onclick = () => closeDlg(dlg);
   openDlg(dlg);
