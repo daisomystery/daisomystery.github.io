@@ -318,6 +318,7 @@ img.story.wide { max-width: 100%; aspect-ratio: 1600 / 1131 }
 .pr { font-size: 11px; color: var(--ink-soft); border: 1px solid var(--rule); padding: 0 5px; border-radius: 2px }
 .rank-list { margin: 0; padding-left: 1.4em; display: grid; gap: 2px; font-size: 14px }
 .rank-list small { color: var(--ink-soft) }
+.rank-q { margin: 0 0 6px; font-weight: 700 }
 .foot { font-size: 11.5px; color: var(--on-dark); opacity: .8; display: grid; gap: 6px }
 .foot p { margin: 0 }
 .foot .foot-pr { font-size: 10.5px; opacity: .8; line-height: 1.6 }
@@ -1121,7 +1122,7 @@ function renderIntro() {
     </div>
   </section>
   <section class="card screen" id="rankBox" hidden>
-    <div class="card-head"><span>みんなの好きなミステリー</span></div>
+    <div class="card-head"><span>フォロワーが選んだミステリー</span></div>
     <div class="card-body"><ol class="rank-list" id="rankList"></ol></div>
   </section>
   ${footer()}`;
@@ -1391,7 +1392,7 @@ function renderResult() {
       <p class="hint">この結果はトップの「あなたの依頼記録」に残ります。ブラウザ（SafariやChromeなど）で開くと記録が残りやすくなります。</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="again">もう一度診断する</button><button class="btn ghost" id="share">結果をコピー</button><button class="btn ghost" id="toShelf">本棚を眺める</button></div></div></section>
   <section class="card screen" id="rankBox" hidden>
-    <div class="card-head"><span>みんなの好きなミステリー</span></div>
+    <div class="card-head"><span>フォロワーが選んだミステリー</span></div>
     <div class="card-body"><ol class="rank-list" id="rankList"></ol></div></section>
   ${footer()}`;
   if (!S.saved) {
@@ -2210,16 +2211,16 @@ function send(payload) {
   if (!CONFIG.GAS_URL) return;
   try { fetch(CONFIG.GAS_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ ...payload, ts: new Date().toISOString() }) }).catch(() => { }) } catch (e) { }   // 通信に失敗しても画面には影響させない
 }
+// 「みんなの好きなミステリー」の枠：締め切ったお題の最新の結果TOP5を出す（2026-11-30〜。以前の診断の「好きな本」集計は今は募集していないため）
+const ODAI_RES = [{"id":"2026-11","title":"一気読みが止まらなかったミステリーは？","show":"2026-11-28T19:00:00+09:00","top":[[1,"方舟","夕木春央",32],[2,"十角館の殺人","綾辻行人",20],[3,"硝子の塔の殺人","知念実希人",13],[4,"殺戮にいたる病","我孫子武丸",7],[4,"すべてがFになる","森博嗣",7],[6,"白夜行","東野圭吾",6],[7,"リバース","湊かなえ",5],[8,"向日葵の咲かない夏","道尾秀介",4],[8,"告白","湊かなえ",4],[8,"ハサミ男","殊能将之",4],[8,"容疑者Xの献身","東野圭吾",4],[8,"ファイア・ドーム","辻村深月",4]]}];   // [{id, title, show, top:[[順位, 書名, 著者, 票]]}]（odai_results.json）
 function loadRanking() {
-  if (!CONFIG.GAS_URL) return;
-  fetch(CONFIG.GAS_URL + "?mode=ranking").then(r => r.json()).then(list => {
-    if (!Array.isArray(list)) return;
-    const known = new Set(BOOKS.map(b => norm(b.t)));
-    list = list.filter(x => x && known.has(norm(x.title)));   // 本棚にある本だけを出す（自由入力のいたずら・表記ゆれを出さない）
-    if (!list.length) return;
-    const box = document.getElementById("rankBox"), ol = document.getElementById("rankList"); if (!box) return;
-    ol.innerHTML = list.slice(0, 5).map(x => `<li>${esc(x.title)} <small>${x.count}票</small></li>`).join(""); box.hidden = false;
-  }).catch(() => { });
+  const now = Date.now(), m = ODAI_RES.filter(x => Date.parse(x.show) <= now).sort((p, q) => p.id < q.id ? 1 : -1)[0];
+  const box = document.getElementById("rankBox"), ol = document.getElementById("rankList"); if (!box || !m) return;
+  box.querySelector(".card-head span").textContent = `${+m.id.slice(5)}月のお題の結果`;
+  ol.insertAdjacentHTML("beforebegin", `<p class="rank-q">${esc(m.title)}</p>`);
+  ol.innerHTML = m.top.slice(0, 5).map(x => `<li value="${+x[0]}">${esc(x[1])} <small>${x[3]}票</small></li>`).join("");
+  ol.insertAdjacentHTML("afterend", `<a class="linkbtn" href="odai/#results">全部の結果と、今月のお題を見る →</a>`);
+  box.hidden = false;
 }
 
 if (location.hash === "#shelf") setView("shelf");
