@@ -109,13 +109,12 @@ function drawOdaiCardWide(cv, o) {
 if (typeof module !== "undefined") module.exports = { drawOdaiCardWide };
 
 // ── E案：フラット（単色の地に季節の模様。月ごとに色と模様が変わる）2026-12-07
-// o = { month, year, title, br, ranked, picks: [{ t, a, im }] }
+// o = { size: "wide"（1500×1000）| "tall"（1080×1440）, month, title, br, ranked, picks: [{ t, a, im }] }
 function drawOdaiCardFlat(cv, o) {
-  const W = 1500, H = 1000; cv.width = W; cv.height = H;
+  const TALL = o.size === "tall", W = TALL ? 1080 : 1500, H = TALL ? 1440 : 1000; cv.width = W; cv.height = H;
   const g = cv.getContext("2d");
   const MIN = '"Shippori Mincho B1", "Noto Serif CJK JP", "Hiragino Mincho ProN", "Yu Mincho", serif';
   const SANS = '"Noto Sans JP", "Noto Sans CJK JP", "Hiragino Sans", sans-serif';
-  // 月ごとの色と模様（地の色・模様の色・差し色）
   const SEASON = {
     1: ["#2e5f87", "#ffffff", "#ffd66b", "snow"], 2: ["#8a3a4b", "#ffd1dc", "#ffe08a", "heart"], 3: ["#b5607a", "#ffe3ec", "#fff2a8", "petal"],
     4: ["#4f7a5a", "#ffd9e4", "#fff2a8", "petal"], 5: ["#3f7a62", "#cde8b5", "#ffe08a", "leaf"], 6: ["#3d5a80", "#bcd4ef", "#ffe08a", "rain"],
@@ -123,57 +122,69 @@ function drawOdaiCardFlat(cv, o) {
     10: ["#5a3b2e", "#ffb26b", "#ffd166", "leaf"], 11: ["#7a3b26", "#ffb07a", "#ffe08a", "leaf"], 12: ["#23485e", "#ffffff", "#ffd66b", "snow"],
   };
   const [BG, MO, ACC, KIND] = SEASON[o.month] || SEASON[1];
-  const INK = "#ffffff", SUB = "rgba(255,255,255,.78)";
+  const INK = "#ffffff", SUB = "rgba(255,255,255,.8)", M = TALL ? 70 : 84;
   let seed = 5 + o.month; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const text = (s, x, y, font, col, align) => { g.font = font; g.fillStyle = col; g.textAlign = align || "left"; g.fillText(s, x, y) };
+  const fit = (s, maxW, size, weight, fam) => { let z = size; do { g.font = `${weight} ${z}px ${fam}`; if (g.measureText(s).width <= maxW) break; z -= 2 } while (z > 14); return z };
   g.fillStyle = BG; g.fillRect(0, 0, W, H);
-  // 模様（本と文字にかからない場所だけに散らす）
-  const busy = (x, y) => (y > 300 && y < 900 && x > 120 && x < W - 120) || (y < 300 && x < 900);
+
+  // ── 本の置き場所を先に決める（模様をよけるため）
+  const P = o.picks, n = P.length, R = o.ranked && n > 1;
+  const headH = TALL ? 330 : 250, footY = H - (TALL ? 64 : 52), capH = 96;
+  const areaT = headH + 30, areaB = footY - 60;
+  let w = TALL ? (n === 1 ? 470 : n === 2 ? 400 : 290) : (n === 1 ? 380 : n === 2 ? 350 : 340);
+  let h = w * 1.45; const maxH = areaB - areaT - capH; if (h > maxH) { h = maxH; w = h / 1.45 }
+  const gap = n === 1 ? 0 : (TALL ? (W - 2 * M - w * n) / (n - 1) : Math.min(120, (W - 2 * M - w * n) / (n - 1)));
+  const x0 = (W - (w * n + gap * (n - 1))) / 2, y0 = areaT + (areaB - areaT - h - capH) / 2;
+  const boxes = P.map((p, i) => ({ x: x0 + i * (w + gap), y: y0 }));
+
+  // ── 模様（文字と本にかからないところだけ）
+  const hit = (x, y) => (y < headH && x < W * .78) || boxes.some(b => x > b.x - 40 && x < b.x + w + 40 && y > b.y - 40 && y < b.y + h + capH + 10) || y > footY - 50;
   const motif = (x, y, s) => {
-    g.save(); g.translate(x, y); g.rotate(rnd() * Math.PI); g.strokeStyle = MO; g.fillStyle = MO; g.lineWidth = Math.max(1.5, s / 9); g.lineCap = "round";
+    g.save(); g.translate(x, y); const rot = rnd() * Math.PI; g.rotate(KIND === "rain" ? 0 : rot); g.strokeStyle = MO; g.fillStyle = MO; g.lineWidth = Math.max(1.5, s / 9); g.lineCap = "round";
     if (KIND === "snow") { for (let k = 0; k < 6; k++) { g.rotate(Math.PI / 3); g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -s); g.moveTo(0, -s * .55); g.lineTo(-s * .25, -s * .8); g.moveTo(0, -s * .55); g.lineTo(s * .25, -s * .8); g.stroke() } }
     else if (KIND === "heart") { g.beginPath(); g.moveTo(0, s * .35); g.bezierCurveTo(-s, -s * .3, -s * .45, -s, 0, -s * .45); g.bezierCurveTo(s * .45, -s, s, -s * .3, 0, s * .35); g.fill() }
-    else if (KIND === "petal") { g.beginPath(); g.ellipse(0, 0, s * .45, s * .8, 0, 0, Math.PI * 2); g.fill(); g.fillStyle = BG; g.beginPath(); g.moveTo(0, -s * .8); g.lineTo(-s * .12, -s * .55); g.lineTo(s * .12, -s * .55); g.fill() }
-    else if (KIND === "leaf") { g.beginPath(); g.moveTo(0, -s); g.quadraticCurveTo(s * .7, 0, 0, s); g.quadraticCurveTo(-s * .7, 0, 0, -s); g.fill(); g.strokeStyle = BG; g.lineWidth = 2; g.beginPath(); g.moveTo(0, -s * .8); g.lineTo(0, s * .8); g.stroke() }
-    else if (KIND === "rain") { g.rotate(-g.getTransform().b); g.beginPath(); g.moveTo(0, -s); g.quadraticCurveTo(s * .55, s * .1, 0, s * .5); g.quadraticCurveTo(-s * .55, s * .1, 0, -s); g.fill() }
+    else if (KIND === "petal") { g.beginPath(); g.ellipse(0, 0, s * .45, s * .8, 0, 0, Math.PI * 2); g.fill() }
+    else if (KIND === "leaf") { g.beginPath(); g.moveTo(0, -s); g.quadraticCurveTo(s * .7, 0, 0, s); g.quadraticCurveTo(-s * .7, 0, 0, -s); g.fill() }
+    else if (KIND === "rain") { g.beginPath(); g.moveTo(0, -s); g.quadraticCurveTo(s * .55, s * .1, 0, s * .5); g.quadraticCurveTo(-s * .55, s * .1, 0, -s); g.fill() }
     else { g.beginPath(); for (let k = 0; k < 10; k++) { const r = k % 2 ? s * .42 : s; g.lineTo(Math.sin(k * Math.PI / 5) * r, -Math.cos(k * Math.PI / 5) * r) } g.closePath(); g.fill() }
     g.restore();
   };
   let placed = 0;
-  for (let i = 0; i < 400 && placed < 26; i++) { const x = rnd() * W, y = rnd() * H; if (busy(x, y)) continue; g.globalAlpha = .35 + rnd() * .5; motif(x, y, 8 + rnd() * (rnd() < .2 ? 34 : 16)); placed++ }
+  for (let i = 0; i < 900 && placed < (TALL ? 34 : 30); i++) { const x = rnd() * W, y = rnd() * H; if (hit(x, y)) continue; g.globalAlpha = .3 + rnd() * .6; motif(x, y, rnd() < .15 ? 26 + rnd() * 22 : 8 + rnd() * 12); placed++ }
   g.globalAlpha = 1;
-  for (let i = 0; i < 40; i++) { const x = rnd() * W, y = rnd() * H; if (busy(x, y)) continue; g.fillStyle = "rgba(255,255,255,.5)"; g.beginPath(); g.arc(x, y, 1.5 + rnd() * 2, 0, Math.PI * 2); g.fill() }
+  for (let i = 0; i < 70; i++) { const x = rnd() * W, y = rnd() * H; if (hit(x, y)) continue; g.fillStyle = "rgba(255,255,255,.45)"; g.beginPath(); g.arc(x, y, 1.5 + rnd() * 2.2, 0, Math.PI * 2); g.fill() }
 
-  const text = (s, x, y, font, col, align) => { g.font = font; g.fillStyle = col; g.textAlign = align || "left"; g.fillText(s, x, y) };
-  const fit = (s, maxW, size, weight, fam) => { let z = size; do { g.font = `${weight} ${z}px ${fam}`; if (g.measureText(s).width <= maxW) break; z -= 2 } while (z > 14); return z };
-  // 見出し
-  g.fillStyle = INK; [0, 1, 2].forEach(k => g.fillRect(90 + k * 11, 84 + (k === 1 ? -6 : 0), 6, 34 + (k === 1 ? 6 : 0)));
-  text(`謎本診断　${o.month}月のお題`, 136, 116, `800 30px ${SANS}`, INK);
-  const lines = (o.br || o.title).split("\n"); let ts = 48; lines.forEach(l => ts = Math.min(ts, fit(l, 760, 48, 800, MIN)));
-  lines.forEach((l, i) => text(l, 90, 186 + i * ts * 1.3, `800 ${ts}px ${MIN}`, INK));
-  const n = o.picks.length;
-  const big = n === 1 ? "1冊" : o.ranked ? `TOP${n}` : `${n}冊`;
-  g.textAlign = "right"; g.font = `900 132px ${MIN}`; const bw = g.measureText(big).width;
-  text(big, W - 90, 236, `900 132px ${MIN}`, INK, "right");
-  text("わたしの", W - 100 - bw, 222, `800 44px ${MIN}`, INK, "right");
-  if (!o.ranked && n > 1) text("順不同", W - 92, 280, `700 26px ${SANS}`, SUB, "right");
-  // 本
-  const w = n === 1 ? 300 : n === 2 ? 280 : 262, h = w * 1.45, gap = n === 3 ? 120 : 140, top = 340;
-  const x0 = (W - (w * n + gap * (n - 1))) / 2;
-  o.picks.forEach((p, i) => {
-    const x = x0 + i * (w + gap), y = top + (h < 400 ? 0 : 0);
-    g.fillStyle = "rgba(0,0,0,.22)"; g.fillRect(x + 10, y + 12, w, h);
+  // ── 左上：小さく「謎本診断｜◯月のお題」、大きくお題のテーマ、その下に「わたしのTOP3」
+  g.fillStyle = INK; [0, 1, 2].forEach(k => g.fillRect(M + k * 10, (TALL ? 86 : 70) + (k === 2 ? 4 : 0), 5, 26 - (k === 2 ? 4 : 0)));
+  text(`謎本診断｜${o.month}月のお題`, M + 40, TALL ? 110 : 94, `700 26px ${SANS}`, SUB);
+  const theme = (o.br || o.title).replace(/は？$|は\?$/, "").replace(/は？\n?$/, "");
+  const lines = (o.br || o.title).split("\n");
+  let ts = TALL ? 70 : 62; const maxW = TALL ? W - 2 * M : W * .7;
+  lines.forEach(l => ts = Math.min(ts, fit(l, maxW, TALL ? 70 : 62, 900, MIN)));
+  const ty0 = TALL ? 196 : 166;
+  lines.forEach((l, i) => text(l, M, ty0 + i * ts * 1.25, `900 ${ts}px ${MIN}`, INK));
+  const sub = n === 1 ? "わたしの1冊" : R ? `わたしのTOP${n}` : `わたしの${n}冊（順不同）`;
+  if (TALL) text(sub, M, ty0 + lines.length * ts * 1.25 + 10, `800 32px ${SANS}`, ACC);
+  else text(sub, W - M, 166, `800 36px ${SANS}`, ACC, "right");
+
+  // ── 本
+  P.forEach((p, i) => {
+    const { x, y } = boxes[i];
+    g.fillStyle = "rgba(0,0,0,.25)"; g.fillRect(x + 10, y + 12, w, h);
     if (p.im) { const s = Math.max(w / p.im.width, h / p.im.height); g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.drawImage(p.im, x + (w - p.im.width * s) / 2, y + (h - p.im.height * s) / 2, p.im.width * s, p.im.height * s); g.restore() }
     else { g.fillStyle = "#f4efe6"; g.fillRect(x, y, w, h); g.strokeStyle = BG; g.lineWidth = 3; g.strokeRect(x + 14, y + 14, w - 28, h - 28);
       const cs = [...p.t].slice(0, 10), fs = Math.min(w * .2, (h * .66) / Math.max(cs.length, 4)); g.fillStyle = BG; g.font = `800 ${fs}px ${MIN}`; g.textAlign = "center"; cs.forEach((c, k) => g.fillText(c, x + w / 2, y + h * .12 + fs * (k + 1))) }
-    // 見出し（順位）と書名
-    const cy = y + h + 52;
-    if (o.ranked && n > 1) { const lab = `${i + 1}位`; g.font = `900 34px ${MIN}`; const lw = g.measureText(lab).width + 26; g.fillStyle = i === 0 ? ACC : INK; g.beginPath(); (g.roundRect ? g.roundRect(x + w / 2 - lw / 2, cy - 34, lw, 46, 23) : g.rect(x + w / 2 - lw / 2, cy - 34, lw, 46)); g.fill(); text(lab, x + w / 2, cy, `900 34px ${MIN}`, BG, "center") }
-    const ty = o.ranked && n > 1 ? cy + 50 : cy;
-    const z = fit(p.t, w + 90, 30, 800, SANS); text(p.t, x + w / 2, ty, `800 ${z}px ${SANS}`, INK, "center");
-    if (p.a) text(p.a, x + w / 2, ty + 34, `500 22px ${SANS}`, SUB, "center");
+    if (R) {   // 順位：表紙の左上に丸いバッジ
+      const r = TALL ? 40 : 38; g.fillStyle = i === 0 ? ACC : "#ffffff"; g.beginPath(); g.arc(x + 6, y + 6, r, 0, Math.PI * 2); g.fill();
+      text(String(i + 1), x + 6 - r * .16, y + 6 + r * .38, `900 ${r * 1.05}px ${MIN}`, BG, "center"); text("位", x + 6 + r * .42, y + 6 + r * .38, `800 ${r * .42}px ${SANS}`, BG, "center");
+    }
+    const cy = y + h + 48, z = fit(p.t, w + gap * .8, TALL ? 30 : 30, 800, SANS);
+    text(p.t, x + w / 2, cy, `800 ${z}px ${SANS}`, INK, "center");
+    if (p.a) text(p.a, x + w / 2, cy + 36, `500 22px ${SANS}`, SUB, "center");
   });
-  // 下の帯
-  text("#謎本診断のお題", 90, H - 56, `800 34px ${SANS}`, INK);
-  text("daisomystery.github.io/odai", W - 90, H - 56, `800 34px ${SANS}`, INK, "right");
+  // ── 下の帯
+  text("#謎本診断のお題", M, footY, `800 ${TALL ? 32 : 32}px ${SANS}`, INK);
+  text("daisomystery.github.io/odai", W - M, footY, `800 ${TALL ? 28 : 32}px ${SANS}`, INK, "right");
 }
 if (typeof module !== "undefined") module.exports.drawOdaiCardFlat = drawOdaiCardFlat;
