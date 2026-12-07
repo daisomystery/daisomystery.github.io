@@ -819,7 +819,7 @@ async function loadCover0(src) {
   if (!m || !GAS_URL) return null;
   try {
     const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 9000);
-    const j = await fetch(`${GAS_URL}?mode=cover&p=${encodeURIComponent(m[1])}${/rakutenkobo-ebooks\//.test(src) ? "&k=1" : ""}`, { signal: ctl.signal }).then(r => r.json());
+    const j = await fetch(`${GAS_URL}?mode=cover&s=l&p=${encodeURIComponent(m[1])}${/rakutenkobo-ebooks\//.test(src) ? "&k=1" : ""}`, { signal: ctl.signal }).then(r => r.json());   // s=l：大きい書影（古いApps Scriptでは無視されて300×300）
     clearTimeout(tm);
     if (!j || !j.d) return null;
     return await new Promise(res => { const im = new Image(); im.onload = () => res(im.width > 10 ? im : null); im.onerror = () => res(null); im.src = j.d });
