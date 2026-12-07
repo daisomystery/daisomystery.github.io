@@ -262,7 +262,7 @@ function drawOdaiCardF(cv, o) {
     boxes = [{ x: lx, y: by, w: bw, h: bh }].concat(P.slice(1).map((p, k) => ({ x: rx, y: ry + k * (sh + capH + 22), w: sw, h: sh })));
   } else {
     const avail = footT - headB - 20;
-    let w = TALL ? (n === 1 ? 460 : n === 2 ? 390 : 285) : (n === 1 ? 360 : n === 2 ? 330 : 310), h = w * 1.45;
+    let w = TALL ? (n === 1 ? 460 : n === 2 ? 390 : 285) : (n === 1 ? 380 : n === 2 ? 350 : 320), h = w * 1.45;
     if (h + capH > avail) { h = avail - capH; w = h / 1.45 }
     const gap = n === 1 ? 0 : Math.min(TALL ? 40 : 110, (W - 2 * M - w * n) / (n - 1)), x0 = (W - (w * n + gap * (n - 1))) / 2, y = headB + (avail - h - capH) / 2;
     boxes = P.map((p, i) => ({ x: x0 + i * (w + gap), y, w, h }));
@@ -279,7 +279,7 @@ function drawOdaiCardF(cv, o) {
     else { g.fillStyle = "#f3eee4"; g.fillRect(x, y, w, h); g.strokeStyle = BG; g.lineWidth = 3; g.strokeRect(x + 14, y + 14, w - 28, h - 28);
       const cs = [...p.t].slice(0, 10), fs = Math.min(w * .2, (h * .66) / Math.max(cs.length, 4)); g.fillStyle = BG; g.font = `800 ${fs}px ${MIN}`; g.textAlign = "center"; cs.forEach((c, k) => g.fillText(c, x + w / 2, y + h * .12 + fs * (k + 1))) }
     if (R) {   // しおり：表紙の上から垂れるリボン
-      const rw = i === 0 ? 58 : 46, rh = i === 0 ? 112 : 88, rx = x + w - rw - (i === 0 ? 26 : 18), ry = y - 22;
+      const rw = i === 0 ? 58 : 46, rh = i === 0 ? 112 : 88, rx = x + w - rw - (i === 0 ? 26 : 18), ry = y - rh * .7;   // 本の上に突き出す（表紙の書名にかからないように）
       g.fillStyle = "rgba(0,0,0,.25)"; g.beginPath(); g.moveTo(rx + 4, ry + 4); g.lineTo(rx + rw + 4, ry + 4); g.lineTo(rx + rw + 4, ry + rh + 4); g.lineTo(rx + rw / 2 + 4, ry + rh - rw * .38 + 4); g.lineTo(rx + 4, ry + rh + 4); g.fill();
       g.fillStyle = i === 0 ? ACC : i === 1 ? "#e9edf5" : "#e8b48a"; g.beginPath(); g.moveTo(rx, ry); g.lineTo(rx + rw, ry); g.lineTo(rx + rw, ry + rh); g.lineTo(rx + rw / 2, ry + rh - rw * .38); g.lineTo(rx, ry + rh); g.closePath(); g.fill();
       text(String(i + 1), rx + rw / 2, ry + rh * .5, `900 ${i === 0 ? 46 : 36}px ${MIN}`, BG, "center"); text("位", rx + rw / 2, ry + rh * .5 + (i === 0 ? 26 : 21), `800 ${i === 0 ? 20 : 16}px ${SANS}`, BG, "center");
