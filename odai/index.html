@@ -509,6 +509,9 @@ a.ores-row:hover { background: var(--parch-deep) }
 .mode-sw { display: flex; gap: 0; border: 1px solid var(--rule); border-radius: 999px; overflow: hidden; width: max-content; max-width: 100% }
 .mode-sw button { font: inherit; font-size: 13px; padding: 8px 14px; border: 0; background: transparent; color: var(--ink-soft); cursor: pointer; min-height: 40px }
 .mode-sw button[aria-pressed="true"] { background: var(--oxblood); color: #fff }
+.note-pick { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px }
+.note-pick button { font: inherit; font-size: 13px; padding: 6px 12px; border: 1px solid var(--rule); border-radius: 999px; background: transparent; color: var(--ink-soft); cursor: pointer; min-height: 36px; max-width: 100% }
+.note-pick button[aria-pressed="true"] { background: var(--oxblood); border-color: var(--oxblood); color: #fff }
 .sug { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 8px; align-items: center }
 .sug .sc { width: 34px; height: 48px; background: var(--rule); border-radius: 2px; overflow: hidden }
 .sug .sc img { width: 100%; height: 100%; object-fit: cover; display: block }
@@ -689,6 +692,9 @@ function anonId() {
   return a;
 }
 function saved() { try { const v = JSON.parse(localStorage.getItem(ODAI_KEY) || "null"); return v && ODAI && v.id === ODAI.id ? v : null } catch (e) { return null } }
+const short = t => { const c = [...String(t || "")]; return c.length > 18 ? c.slice(0, 17).join("") + "…" : c.join("") };
+// 一言は1冊についてだけ聞く（集計では1冊目の本に付く）。順位ありは1位の本、順不同は選んだ本を1冊目に並べ替える
+function noteLabel() { if (!picks.length) return "その本のどこが良かった？"; return `${ranked && picks.length > 1 ? "1位の" : ""}『${esc(short(picks[0].t))}』のどこが良かった？` }
 function toast(m) { const t = document.getElementById("toast"); t.textContent = m; t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => t.hidden = true, 1800) }
 let picks = [], ranked = true, note = "", count = null, searchTok = 0, extra = [], cardSize = "wide";   // picks: [{id, t, a, img}]
 { const s = saved(); if (s) { picks = (s.picks || (s.t ? [{ id: s.bid || "", t: s.t, a: "" }] : [])).slice(0, MAXP); if (s.ranked === false) ranked = false } }   // 回答済み（豆知識のページからの1冊を含む）は、その本を入れた状態から始める
@@ -734,7 +740,7 @@ function renderForm() {
     ${done ? `<p class="hint">この端末からは${(done.picks || [{ t: done.t }]).map(x => `『${esc(x.t)}』`).join("")}で回答済みです。送り直すと、新しい回答に置き換わります。</p>` : ""}
     ${MAXP > 1 ? `<div class="mode-sw" role="group" aria-label="選び方"><button type="button" data-mode="rank" aria-pressed="${ranked}">順位をつける</button><button type="button" data-mode="free" aria-pressed="${!ranked}">順不同で選ぶ</button></div>` : ""}
     <ol class="slots">${picks.map(slotHTML).join("")}${open}</ol>
-    <div class="field odai-note" id="noteBox"><label for="note">${ranked && picks.length > 1 ? "1位の本の" : "その本の"}どこが良かった？<span class="pickup">投稿で紹介されるかも</span></label>
+    <div class="field odai-note" id="noteBox">${!ranked && picks.length > 1 ? `<p class="why" style="margin:0">ひとこと書く本を選んでください</p><div class="note-pick" role="group" aria-label="ひとこと書く本">${picks.map((p, i) => `<button type="button" data-np="${i}" aria-pressed="${i === 0}">${esc(short(p.t))}</button>`).join("")}</div>` : ""}<label for="note">${noteLabel()}<span class="pickup">投稿で紹介されるかも</span></label>
       <p class="why">ひとこと付きの回答は、Instagramの投稿で「フォロワーさんの声」として紹介します。短くてOKです（${NOTE_MAX}字まで）。</p>
       <textarea id="note" rows="2" maxlength="${NOTE_MAX}" placeholder="${NOTE_EX[Math.floor(Math.random() * NOTE_EX.length)]}">${esc(note)}</textarea>
       <p class="nudge-msg" id="nudge" hidden>ひとこと添えると、投稿で紹介されやすくなります。もう一度「回答する」を押すと、ひとことなしで送ります。</p>
@@ -745,6 +751,7 @@ function renderForm() {
   const paint = () => { cnt.textContent = `${ta.value.length} / ${NOTE_MAX}` }; paint();
   ta.oninput = () => { note = ta.value.slice(0, NOTE_MAX); paint() };
   app.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => { ranked = b.dataset.mode === "rank"; renderForm() });
+  app.querySelectorAll("[data-np]").forEach(b => b.onclick = () => { const i = +b.dataset.np; if (!i) return; picks.unshift(picks.splice(i, 1)[0]); renderForm(); const t = document.getElementById("note"); if (t) t.focus({ preventScroll: true }) });
   app.querySelectorAll("[data-rm]").forEach(b => b.onclick = () => { picks.splice(+b.dataset.rm, 1); renderForm(); const i = document.getElementById("inp"); if (i) i.focus() });
   app.querySelectorAll("[data-up]").forEach(b => b.onclick = () => { const i = +b.dataset.up; [picks[i - 1], picks[i]] = [picks[i], picks[i - 1]]; renderForm() });
   const inp = document.getElementById("inp");
