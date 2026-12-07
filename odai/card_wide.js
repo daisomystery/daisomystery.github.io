@@ -121,7 +121,7 @@ function drawOdaiCardFlat(cv, o) {
     7: ["#1f3f73", "#fff3b0", "#ffd166", "star"], 8: ["#1b2f5e", "#ffcf6e", "#ff8fab", "star"], 9: ["#4a3f6b", "#f6e7b0", "#ffd166", "star"],
     10: ["#5a3b2e", "#ffb26b", "#ffd166", "leaf"], 11: ["#7a3b26", "#ffb07a", "#ffe08a", "leaf"], 12: ["#23485e", "#ffffff", "#ffd66b", "snow"],
   };
-  const [BG, MO, ACC, KIND] = SEASON[o.month] || SEASON[1];
+  const [BG, MO, ACC, KIND] = o.palette || SEASON[o.month] || SEASON[1];   // palette は試作用
   const INK = "#ffffff", SUB = "rgba(255,255,255,.8)", M = TALL ? 70 : 84;
   let seed = 5 + o.month; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const text = (s, x, y, font, col, align) => { g.font = font; g.fillStyle = col; g.textAlign = align || "left"; g.fillText(s, x, y) };
@@ -193,7 +193,7 @@ function drawOdaiCardFlat(cv, o) {
     if (p.a) text(p.a, x + w / 2, cy + 36, `500 22px ${SANS}`, SUB, "center");
   });
   // ── 下の帯
-  text("#謎本診断のお題", M, footY, `800 ${TALL ? 32 : 32}px ${SANS}`, INK);
+  text(o.tag || "#謎本診断", M, footY, `800 ${TALL ? 32 : 32}px ${SANS}`, INK);
   text("daisomystery.github.io/odai", W - M, footY, `800 ${TALL ? 28 : 32}px ${SANS}`, INK, "right");
 }
 if (typeof module !== "undefined") module.exports.drawOdaiCardFlat = drawOdaiCardFlat;
