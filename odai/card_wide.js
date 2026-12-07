@@ -130,7 +130,7 @@ function drawOdaiCardFlat(cv, o) {
 
   // ── 本の置き場所を先に決める（模様をよけるため）
   const P = o.picks, n = P.length, R = o.ranked && n > 1;
-  const headH = TALL ? 330 : 250, footY = H - (TALL ? 64 : 52), capH = 96;
+  const headH = TALL ? 410 : 250, footY = H - (TALL ? 64 : 52), capH = 96;
   const areaT = headH + 30, areaB = footY - 60;
   let w = TALL ? (n === 1 ? 470 : n === 2 ? 400 : 290) : (n === 1 ? 380 : n === 2 ? 350 : 340);
   let h = w * 1.45; const maxH = areaB - areaT - capH; if (h > maxH) { h = maxH; w = h / 1.45 }
