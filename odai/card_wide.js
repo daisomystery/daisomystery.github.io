@@ -136,10 +136,19 @@ function drawOdaiCardFlat(cv, o) {
   let h = w * 1.45; const maxH = areaB - areaT - capH; if (h > maxH) { h = maxH; w = h / 1.45 }
   const gap = n === 1 ? 0 : (TALL ? (W - 2 * M - w * n) / (n - 1) : Math.min(120, (W - 2 * M - w * n) / (n - 1)));
   const x0 = (W - (w * n + gap * (n - 1))) / 2, y0 = areaT + (areaB - areaT - h - capH) / 2;
-  const boxes = P.map((p, i) => ({ x: x0 + i * (w + gap), y: y0 }));
+  let boxes = P.map((p, i) => ({ x: x0 + i * (w + gap), y: y0, w, h }));
+  if (TALL && R) {
+    // 縦長・順位あり：1位を左に大きく、2位・3位を右に縦に並べる
+    const sw = n === 3 ? 230 : 300, sh = sw * 1.45, avail = areaB - areaT;
+    let bw = Math.min(470, W - 2 * M - sw - 60), bh = bw * 1.45; if (bh + capH > avail) { bh = avail - capH; bw = bh / 1.45 }
+    const total = bw + 60 + sw, lx = (W - total) / 2, rx = lx + bw + 60;
+    const by = areaT + (avail - bh - capH) / 2;
+    const rows = n - 1, rh = rows * (sh + capH) + (rows - 1) * 20, ry = areaT + (avail - rh) / 2;
+    boxes = [{ x: lx, y: by, w: bw, h: bh }].concat(P.slice(1).map((p, k) => ({ x: rx, y: ry + k * (sh + capH + 20), w: sw, h: sh })));
+  }
 
   // ── 模様（文字と本にかからないところだけ）
-  const hit = (x, y) => (y < headH && x < W * .78) || boxes.some(b => x > b.x - 40 && x < b.x + w + 40 && y > b.y - 40 && y < b.y + h + capH + 10) || y > footY - 50;
+  const hit = (x, y) => (y < headH && x < W * .78) || boxes.some(b => x > b.x - 50 && x < b.x + b.w + 50 && y > b.y - 50 && y < b.y + b.h + capH + 50) || y > footY - 50;
   const motif = (x, y, s) => {
     g.save(); g.translate(x, y); const rot = rnd() * Math.PI; g.rotate(KIND === "rain" ? 0 : rot); g.strokeStyle = MO; g.fillStyle = MO; g.lineWidth = Math.max(1.5, s / 9); g.lineCap = "round";
     if (KIND === "snow") { for (let k = 0; k < 6; k++) { g.rotate(Math.PI / 3); g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -s); g.moveTo(0, -s * .55); g.lineTo(-s * .25, -s * .8); g.moveTo(0, -s * .55); g.lineTo(s * .25, -s * .8); g.stroke() } }
@@ -170,7 +179,7 @@ function drawOdaiCardFlat(cv, o) {
 
   // ── 本
   P.forEach((p, i) => {
-    const { x, y } = boxes[i];
+    const { x, y, w, h } = boxes[i];
     g.fillStyle = "rgba(0,0,0,.25)"; g.fillRect(x + 10, y + 12, w, h);
     if (p.im) { const s = Math.max(w / p.im.width, h / p.im.height); g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.drawImage(p.im, x + (w - p.im.width * s) / 2, y + (h - p.im.height * s) / 2, p.im.width * s, p.im.height * s); g.restore() }
     else { g.fillStyle = "#f4efe6"; g.fillRect(x, y, w, h); g.strokeStyle = BG; g.lineWidth = 3; g.strokeRect(x + 14, y + 14, w - 28, h - 28);
@@ -179,7 +188,7 @@ function drawOdaiCardFlat(cv, o) {
       const r = TALL ? 40 : 38; g.fillStyle = i === 0 ? ACC : "#ffffff"; g.beginPath(); g.arc(x + 6, y + 6, r, 0, Math.PI * 2); g.fill();
       text(String(i + 1), x + 6 - r * .16, y + 6 + r * .38, `900 ${r * 1.05}px ${MIN}`, BG, "center"); text("位", x + 6 + r * .42, y + 6 + r * .38, `800 ${r * .42}px ${SANS}`, BG, "center");
     }
-    const cy = y + h + 48, z = fit(p.t, w + gap * .8, TALL ? 30 : 30, 800, SANS);
+    const cy = y + h + 48, z = fit(p.t, TALL && R ? Math.max(w + 40, 300) : w + gap * .8, 30, 800, SANS);
     text(p.t, x + w / 2, cy, `800 ${z}px ${SANS}`, INK, "center");
     if (p.a) text(p.a, x + w / 2, cy + 36, `500 22px ${SANS}`, SUB, "center");
   });
