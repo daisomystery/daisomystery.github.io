@@ -679,8 +679,8 @@ function drawOdaiCard(cv, o) {
     }
   } else {
     // 順不同：同じ大きさで並べる
-    const w = n === 1 ? 520 : n === 2 ? 400 : 290, h = w * 1.45, gap = n === 3 ? 40 : 60;
-    const x0 = (W - (w * n + gap * (n - 1))) / 2, y = top + (n === 3 ? 230 : 80);
+    const w = n === 1 ? 520 : n === 2 ? 390 : 292, h = w * 1.45, gap = n === 3 ? 26 : 60;
+    const x0 = (W - (w * n + gap * (n - 1))) / 2, y = top + Math.max(20, (H - 290 - top - (h + 110)) / 2);   // 下の帯までのあいだで上下中央に
     P.forEach((p, k) => { const x = x0 + k * (w + gap); cover(p, x, y, w, h, k); caption(p, x + w / 2, y + h + 64, w + (n === 3 ? 20 : 60), n < 3) });
   }
   // 下の帯
