@@ -199,8 +199,8 @@ function drawOdaiCardFlat(cv, o) {
 if (typeof module !== "undefined") module.exports.drawOdaiCardFlat = drawOdaiCardFlat;
 
 // ── F案（E案を元に、参考にした画像と似ないように骨格を変えたもの）2026-12-07
-// 地：月ごとの単色＋うすい斜線、季節の模様は右下に大きく1つだけ／左上：赤い封蝋の印＋小見出し、左に太い差し色の線を引いたお題の見出し
-// 本：棚板の上に立て、順位は表紙の上から垂れる「しおり」で示す／下：中央のリボンにハッシュタグと回答の案内
+// 地：月ごとの単色＋うすい斜線、季節の模様は右上に大きく1つだけ／左上：文字だけの小見出し、左に太い差し色の線を引いたお題の見出し
+// 本：棚板の上に立て、順位は表紙の上から垂れる「しおり」で示す／下：細い線の下にハッシュタグと回答の案内（飾りの枠は使わない）
 function drawOdaiCardF(cv, o) {
   const TALL = o.size === "tall", W = TALL ? 1080 : 1500, H = TALL ? 1440 : 1000; cv.width = W; cv.height = H;
   const g = cv.getContext("2d");
@@ -213,7 +213,7 @@ function drawOdaiCardF(cv, o) {
     10: ["#553628", "#ffb26b", "#ffd166", "leaf"], 11: ["#703726", "#ffb07a", "#ffe08a", "leaf"], 12: ["#1f4a4a", "#ffffff", "#ffd66b", "snow"],
   };
   const [BG, MO, ACC, KIND] = o.palette || SEASON[o.month] || SEASON[1];
-  const INK = "#ffffff", SUB = "rgba(255,255,255,.8)", SEAL = "#b3262d", M = TALL ? 72 : 80;
+  const INK = "#ffffff", SUB = "rgba(255,255,255,.8)", M = TALL ? 72 : 80;
   const text = (s, x, y, font, col, align) => { g.font = font; g.fillStyle = col; g.textAlign = align || "left"; g.fillText(s, x, y) };
   const fit = (s, maxW, size, weight, fam) => { let z = size; do { g.font = `${weight} ${z}px ${fam}`; if (g.measureText(s).width <= maxW) break; z -= 2 } while (z > 14); return z };
   const rr = (x, y, w, h, r) => { g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, r); else g.rect(x, y, w, h) };
@@ -234,12 +234,12 @@ function drawOdaiCardF(cv, o) {
   };
   motif(W - (TALL ? 120 : 150), TALL ? 250 : 170, TALL ? 210 : 230, .14);
 
-  // ── 左上：封蝋の印＋小見出し
+  // ── 左上：小見出し（文字だけ。月のお題を差し色、サイト名を控えめに）
   const sy = TALL ? 96 : 84;
-  g.fillStyle = SEAL; g.beginPath(); g.arc(M + 22, sy - 9, 22, 0, Math.PI * 2); g.fill();
-  g.strokeStyle = "rgba(255,255,255,.55)"; g.lineWidth = 2; g.beginPath(); g.arc(M + 22, sy - 9, 16, 0, Math.PI * 2); g.stroke();
-  text("謎", M + 22, sy + 1, `900 22px ${MIN}`, "#fff", "center");
-  text(`謎本診断　${o.month}月のお題`, M + 58, sy, `700 26px ${SANS}`, SUB);
+  try { g.letterSpacing = "2px" } catch (e) {}
+  text(`${o.month}月のお題`, M, sy, `700 26px ${SANS}`, ACC); g.font = `700 26px ${SANS}`; const mw = g.measureText(`${o.month}月のお題`).width;
+  g.fillStyle = "rgba(255,255,255,.35)"; g.fillRect(M + mw + 18, sy - 20, 2, 24);
+  text("謎本診断", M + mw + 38, sy, `500 24px ${SANS}`, SUB);
   // お題の見出し（左に太い差し色の線）
   const lines = (o.br || o.title).split("\n"); const hx = M + 28;
   let ts = TALL ? 66 : 58; lines.forEach(l => ts = Math.min(ts, fit(l, TALL ? W - hx - M : W * .62, TALL ? 66 : 58, 900, MIN)));
@@ -248,11 +248,11 @@ function drawOdaiCardF(cv, o) {
   lines.forEach((l, i) => text(l, hx, hy + i * lh, `900 ${ts}px ${MIN}`, INK));
   const n = o.picks.length, R = o.ranked && n > 1;
   const sub = n === 1 ? "わたしの1冊" : R ? `わたしのTOP${n}` : `わたしの${n}冊（順不同）`;
-  if (TALL) text(sub, hx, hy + lines.length * lh + 18, `800 32px ${SANS}`, ACC);
-  else { g.font = `800 32px ${SANS}`; const sw = g.measureText(sub).width + 44; rr(W - M - sw, 58, sw, 52, 26); g.strokeStyle = ACC; g.lineWidth = 3; g.stroke(); text(sub, W - M - sw / 2, 95, `800 32px ${SANS}`, ACC, "center") }
+  text(sub, W - M, sy, `700 26px ${SANS}`, SUB, "right");   // 右上に文字だけで
+  try { g.letterSpacing = "0px" } catch (e) {}
 
   // ── 本の場所
-  const P = o.picks, headB = TALL ? hy + lines.length * lh + 70 : hy + lines.length * lh + 40, footT = H - (TALL ? 150 : 132), capH = 92;
+  const P = o.picks, headB = TALL ? hy + lines.length * lh + 30 : hy + lines.length * lh + 40, footT = H - (TALL ? 150 : 132), capH = 92;
   let boxes;
   if (TALL && R) {
     const avail = footT - headB - 20, rows0 = n - 1, GAP = 78;   // 右の2冊のあいだは、しおりが突き出す分あける
@@ -289,14 +289,10 @@ function drawOdaiCardF(cv, o) {
     text(p.t, x + w / 2, cy, `800 ${z}px ${SANS}`, INK, "center");
     if (p.a) text(p.a, x + w / 2, cy + 34, `500 21px ${SANS}`, SUB, "center");
   });
-  // ── 下：中央のリボン
-  const tag = o.tag || "#わたしの推しミステリー", lead = "謎本診断で回答受付中";
-  g.font = `800 30px ${SANS}`; const tw = g.measureText(tag).width; g.font = `700 24px ${SANS}`; const lw2 = g.measureText(lead).width;
-  const bw2 = tw + lw2 + 90, bx = (W - bw2) / 2, byy = H - (TALL ? 118 : 104);
-  rr(bx, byy, bw2, 58, 29); g.fillStyle = "rgba(255,255,255,.95)"; g.fill();
-  text(tag, bx + 28, byy + 40, `800 30px ${SANS}`, BG);
-  g.fillStyle = "rgba(0,0,0,.2)"; g.fillRect(bx + 28 + tw + 16, byy + 14, 2, 30);
-  text(lead, bx + 28 + tw + 34, byy + 38, `700 24px ${SANS}`, SEAL);
-  text("daisomystery.github.io/odai", W / 2, H - (TALL ? 30 : 22), `600 22px ${SANS}`, SUB, "center");
+  // ── 下：細い線の下に、ハッシュタグと案内を文字だけで
+  const tag = o.tag || "#わたしの推しミステリー", ly = H - (TALL ? 124 : 108);
+  g.fillStyle = "rgba(255,255,255,.22)"; g.fillRect(M, ly, W - 2 * M, 2);
+  text(tag, W / 2, ly + 48, `800 30px ${SANS}`, INK, "center");
+  text("謎本診断で回答受付中　daisomystery.github.io/odai", W / 2, ly + 86, `500 21px ${SANS}`, SUB, "center");
 }
 if (typeof module !== "undefined") module.exports.drawOdaiCardF = drawOdaiCardF;
