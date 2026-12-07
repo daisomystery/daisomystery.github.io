@@ -255,11 +255,12 @@ function drawOdaiCardF(cv, o) {
   const P = o.picks, headB = TALL ? hy + lines.length * lh + 70 : hy + lines.length * lh + 40, footT = H - (TALL ? 150 : 132), capH = 92;
   let boxes;
   if (TALL && R) {
-    const sw = n === 3 ? 228 : 290, sh = sw * 1.45, avail = footT - headB - 20;
+    const avail = footT - headB - 20, rows0 = n - 1, GAP = 78;   // 右の2冊のあいだは、しおりが突き出す分あける
+    const sh = Math.min((n === 3 ? 228 : 290) * 1.45, (avail - rows0 * capH - (rows0 - 1) * GAP - 40) / rows0), sw = sh / 1.45;
     let bw = Math.min(450, W - 2 * M - sw - 70), bh = bw * 1.45; if (bh + capH > avail) { bh = avail - capH; bw = bh / 1.45 }
     const lx = (W - (bw + 70 + sw)) / 2, rx = lx + bw + 70, by = headB + (avail - bh - capH) / 2;
-    const rows = n - 1, rhh = rows * (sh + capH) + (rows - 1) * 22, ry = headB + (avail - rhh) / 2;
-    boxes = [{ x: lx, y: by, w: bw, h: bh }].concat(P.slice(1).map((p, k) => ({ x: rx, y: ry + k * (sh + capH + 22), w: sw, h: sh })));
+    const rows = n - 1, rhh = rows * (sh + capH) + (rows - 1) * GAP, ry = headB + 40 + (avail - 40 - rhh) / 2;
+    boxes = [{ x: lx, y: by, w: bw, h: bh }].concat(P.slice(1).map((p, k) => ({ x: rx, y: ry + k * (sh + capH + GAP), w: sw, h: sh })));
   } else {
     const avail = footT - headB - 20;
     let w = TALL ? (n === 1 ? 460 : n === 2 ? 390 : 285) : (n === 1 ? 380 : n === 2 ? 350 : 320), h = w * 1.45;
