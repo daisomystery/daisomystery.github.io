@@ -13,7 +13,7 @@ function drawOdaiCardF(cv, o) {
     7: ["#1d3b6b", "#fff3b0", "#ffd166", "star"], 8: ["#26305e", "#ffcf6e", "#ff8fab", "star"], 9: ["#463b66", "#f6e7b0", "#ffd166", "star"],
     10: ["#553628", "#ffb26b", "#ffd166", "leaf"], 11: ["#703726", "#ffb07a", "#ffe08a", "leaf"], 12: ["#1f4a4a", "#ffffff", "#ffd66b", "snow"],
   };
-  const [BG, MO, ACC, KIND0] = o.palette || SEASON[o.month] || SEASON[1], KIND = o.motif || KIND0;   // motif：お題に合わせて模様を変える（crown 王冠・laurel 月桂樹など）
+  const [BG, MO, ACC, KIND0] = o.palette || SEASON[o.month] || SEASON[1], KIND = o.motif || KIND0;   // motif：お題に合わせて模様を変える（crown 王冠など）
   const INK = "#ffffff", SUB = "rgba(255,255,255,.8)", M = TALL ? 72 : 80;
   const text = (s, x, y, font, col, align) => { g.font = font; g.fillStyle = col; g.textAlign = align || "left"; g.fillText(s, x, y) };
   const fit = (s, maxW, size, weight, fam) => { let z = size; do { g.font = `${weight} ${z}px ${fam}`; if (g.measureText(s).width <= maxW) break; z -= 2 } while (z > 14); return z };
@@ -30,11 +30,8 @@ function drawOdaiCardF(cv, o) {
     else if (KIND === "petal") { for (let k = 0; k < 5; k++) { g.rotate(Math.PI * 2 / 5); g.beginPath(); g.ellipse(0, -s * .45, s * .3, s * .5, 0, 0, Math.PI * 2); g.fill() } }
     else if (KIND === "leaf") { g.beginPath(); g.moveTo(0, -s); g.quadraticCurveTo(s * .75, 0, 0, s); g.quadraticCurveTo(-s * .75, 0, 0, -s); g.fill() }
     else if (KIND === "rain") { g.rotate(-.25); g.beginPath(); g.moveTo(0, -s); g.quadraticCurveTo(s * .6, s * .15, 0, s * .55); g.quadraticCurveTo(-s * .6, s * .15, 0, -s); g.fill() }
-    else if (KIND === "crown") { g.rotate(-.25); g.beginPath(); g.moveTo(-s, s * .45); g.lineTo(-s, -s * .45); g.lineTo(-s * .5, s * .05); g.lineTo(0, -s * .75); g.lineTo(s * .5, s * .05); g.lineTo(s, -s * .45); g.lineTo(s, s * .45); g.closePath(); g.fill(); g.fillRect(-s, s * .58, s * 2, s * .2);
+    else if (KIND === "crown") { g.rotate(-.12); g.translate(-s * .1, s * .45); s *= .72; g.beginPath(); g.moveTo(-s, s * .45); g.lineTo(-s, -s * .45); g.lineTo(-s * .5, s * .05); g.lineTo(0, -s * .75); g.lineTo(s * .5, s * .05); g.lineTo(s, -s * .45); g.lineTo(s, s * .45); g.closePath(); g.fill(); g.fillRect(-s, s * .58, s * 2, s * .2);
       for (const [cx, cy] of [[-s, -s * .45], [0, -s * .75], [s, -s * .45]]) { g.beginPath(); g.arc(cx, cy - s * .1, s * .13, 0, Math.PI * 2); g.fill() } }
-    else if (KIND === "laurel") { g.rotate(-.25); for (const sg of [-1, 1]) for (let k = 0; k < 7; k++) { const t = -Math.PI * .85 + k * .26, r = s * .85, x = Math.cos(t) * r * sg * -1, y = Math.sin(t) * r * -1;
-      g.save(); g.translate(sg < 0 ? -Math.abs(x) : Math.abs(x), -y + s * .1); g.rotate(sg * (t + Math.PI / 2) * -1); g.beginPath(); g.ellipse(0, 0, s * .1, s * .24, 0, 0, Math.PI * 2); g.fill(); g.restore() }
-      g.beginPath(); g.arc(0, s * .1, s * .85, Math.PI * .15, Math.PI * .85, true); g.stroke() }
     else { g.beginPath(); for (let k = 0; k < 10; k++) { const r = k % 2 ? s * .42 : s; g.lineTo(Math.sin(k * Math.PI / 5) * r, -Math.cos(k * Math.PI / 5) * r) } g.closePath(); g.fill() }
     g.restore();
   };
