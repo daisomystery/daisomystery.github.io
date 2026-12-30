@@ -2242,13 +2242,13 @@ function send(payload) {
   try { fetch(CONFIG.GAS_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ ...payload, ts: new Date().toISOString() }) }).catch(() => { }) } catch (e) { }   // 通信に失敗しても画面には影響させない
 }
 // 「みんなの好きなミステリー」の枠：締め切ったお題の最新の結果TOP5を出す（2026-11-30〜。以前の診断の「好きな本」集計は今は募集していないため）
-const ODAI_RES = [{"id":"2026-11","title":"一気読みが止まらなかったミステリーは？","show":"2026-11-28T19:00:00+09:00","top":[[1,"方舟","夕木春央",32],[2,"十角館の殺人","綾辻行人",20],[3,"硝子の塔の殺人","知念実希人",13],[4,"殺戮にいたる病","我孫子武丸",7],[4,"すべてがFになる","森博嗣",7],[6,"白夜行","東野圭吾",6],[7,"リバース","湊かなえ",5],[8,"向日葵の咲かない夏","道尾秀介",4],[8,"告白","湊かなえ",4],[8,"ハサミ男","殊能将之",4],[8,"容疑者Xの献身","東野圭吾",4],[8,"ファイア・ドーム","辻村深月",4]]}];   // [{id, title, show, top:[[順位, 書名, 著者, 票]]}]（odai_results.json）
+const ODAI_RES = [{"id":"2026-11","title":"一気読みが止まらなかったミステリーは？","show":"2026-11-28T19:00:00+09:00","top":[[1,"方舟","夕木春央",32],[2,"十角館の殺人","綾辻行人",20],[3,"硝子の塔の殺人","知念実希人",13],[4,"殺戮にいたる病","我孫子武丸",7],[4,"すべてがFになる","森博嗣",7],[6,"白夜行","東野圭吾",6],[7,"リバース","湊かなえ",5],[8,"向日葵の咲かない夏","道尾秀介",4],[8,"告白","湊かなえ",4],[8,"ハサミ男","殊能将之",4],[8,"容疑者Xの献身","東野圭吾",4],[8,"ファイア・ドーム","辻村深月",4]]},{"id":"2026-12","title":"今年読んだ中で一番のミステリーは？","show":"2026-12-27T19:00:00+09:00","top":[[1,"方舟","夕木春央",58.5],[2,"十角館の殺人","綾辻行人",36.5],[3,"ファイア・ドーム","辻村深月",33],[4,"硝子の塔の殺人","知念実希人",22],[5,"白鳥とコウモリ","東野圭吾",16],[6,"探偵小石は恋しない","森バジル",12],[6,"翼ある闇","麻耶雄嵩",12],[8,"楽園","夕木春央",11],[9,"ハサミ男","殊能将之",9],[10,"「石球城」殺人事件","北山猛邦",8]],"unit":"pt"}];   // [{id, title, show, top:[[順位, 書名, 著者, 票]]}]（odai_results.json）
 function loadRanking() {
   const now = Date.now(), m = ODAI_RES.filter(x => Date.parse(x.show) <= now).sort((p, q) => p.id < q.id ? 1 : -1)[0];
   const box = document.getElementById("rankBox"), ol = document.getElementById("rankList"); if (!box || !m) return;
   box.querySelector(".card-head span").textContent = `${+m.id.slice(5)}月のお題の結果`;
   ol.insertAdjacentHTML("beforebegin", `<p class="rank-q">${esc(m.title)}</p>`);
-  ol.innerHTML = m.top.slice(0, 5).map(x => `<li value="${+x[0]}">${esc(x[1])} <small>${x[3]}票</small></li>`).join("");
+  ol.innerHTML = m.top.slice(0, 5).map(x => `<li value="${+x[0]}">${esc(x[1])} <small>${x[3]}${m.unit || "票"}</small></li>`).join("");
   ol.insertAdjacentHTML("afterend", `<a class="linkbtn" href="odai/#results">全部の結果と、今月のお題を見る →</a>`);
   box.hidden = false;
 }
